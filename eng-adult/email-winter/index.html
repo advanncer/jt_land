@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <!-- Personalised email links carry name/phone/email/cid. Read them into memory and remove
+         them from the URL BEFORE any tracker runs, so they never reach GA, Meta or logs. -->
+    <script>
+      (function () {
+        var data = {};
+        try {
+          var u = new URL(location.href);
+          var map = { name: "name", phone: "phone", email: "email", cid: "cid", contact_id: "cid" };
+          var changed = false;
+          Object.keys(map).forEach(function (k) {
+            var v = u.searchParams.get(k);
+            if (v !== null) {
+              if (!data[map[k]]) data[map[k]] = v;
+              u.searchParams.delete(k);
+              changed = true;
+            }
+          });
+          if (changed) history.replaceState(history.state, "", u.pathname + u.search + u.hash);
+        } catch (e) {}
+        window.__emailPrefill = data;
+      })();
+    </script>
+    <!-- Google Tag Manager (dataLayer starts now; gtm.js is injected by loadTrackers below) -->
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
+      // Deferred third-party loading: GTM + Meta Pixel scripts are injected on the first
+      // user interaction or 3.5 s after window load, whichever comes first. Events pushed
+      // before that (dataLayer, fbq queue incl. PageView) are kept and sent once loaded.
+      window.loadTrackers = function () {
+        if (window.__trackersLoaded) return;
+        window.__trackersLoaded = true;
+        var add = function (src) {
+          var j = document.createElement("script");
+          j.async = true;
+          j.src = src;
+          document.head.appendChild(j);
+        };
+        add("https://www.googletagmanager.com/gtm.js?id=GTM-P6BDRT25");
+        add("https://connect.facebook.net/en_US/fbevents.js");
+      };
+      ["pointerdown", "keydown", "touchstart", "scroll"].forEach(function (e) {
+        window.addEventListener(e, window.loadTrackers, { once: true, passive: true });
+      });
+      window.addEventListener("load", function () {
+        setTimeout(window.loadTrackers, 3500);
+      });
+    </script>
+    <!-- End Google Tag Manager -->
+
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0D1736" />
+    <link rel="preload" as="image" type="image/webp" href="/email-winter/banner-poster.webp" fetchpriority="high" />
+    <meta
+      name="description"
+      content="Один пункт зі списку на 2026 ще можна закреслити: безкоштовний пробний урок англійської, 50 хвилин онлайн, без картки."
+    />
+    <meta name="robots" content="noindex" />
+    <meta property="og:title" content="Один пункт зі списку на 2026 ще можна закреслити" />
+    <meta property="og:description" content="Безкоштовний пробний урок англійської · 50 хвилин онлайн · без картки" />
+    <meta property="og:type" content="website" />
+
+    <!-- Favicon -->
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+
+    <!-- Self-hosted Rubik (SIL OFL, from Google Fonts), variable 400–800 -->
+    <link rel="preload" href="/email-winter/fonts/rubik-var-cyrillic.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/email-winter/fonts/rubik-var-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <style>
+      @font-face { font-family: "Rubik"; font-style: normal; font-weight: 400 800; font-display: swap; src: url(/email-winter/fonts/rubik-var-cyrillic.woff2) format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+      @font-face { font-family: "Rubik"; font-style: normal; font-weight: 400 800; font-display: swap; src: url(/email-winter/fonts/rubik-var-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    </style>
+
+    <!-- Facebook Pixel Code (queue stub only; fbevents.js is injected by loadTrackers) -->
+    <script>
+      !function(f){if(f.fbq)return;var n=f.fbq=function(){n.callMethod?
+      n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+      if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+      n.queue=[]}(window);
+      fbq('init', '9067851526565677');
+      fbq('track', 'PageView');
+    </script>
+    <!-- End Facebook Pixel Code -->
+
+    <title>Один пункт зі списку на 2026 | JustSchool</title>
+
+    <!-- JustSchool Splitter & Lead Attribution Tracker -->
+    <script src="https://lp.justschool.me/js-tracker.js" async></script>
+  </head>
+  <body class="min-h-screen antialiased" style="background:#E9EEF7">
+    <!-- Facebook Pixel Code (noscript) -->
+    <noscript><img height="1" width="1" style="display:none"
+      src="https://www.facebook.com/tr?id=9067851526565677&ev=PageView&noscript=1"
+    /></noscript>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-P6BDRT25"
+      height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+
+    <div id="root"></div>
+    <script type="module" src="./src/main.tsx"></script>
+  </body>
+</html>

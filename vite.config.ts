@@ -117,6 +117,10 @@ export default defineConfig({
           __dirname,
           "eng-adult/adults-offer/index.html",
         ),
+        engAdultEmailWinter: resolve(
+          __dirname,
+          "eng-adult/email-winter/index.html",
+        ),
       },
     },
   },

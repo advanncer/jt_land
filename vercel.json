@@ -29,9 +29,18 @@
     }
   ],
   "rewrites": [
-    { "source": "/creative-radar", "destination": "/creative-radar/index.html" },
-    { "source": "/creative-radar/", "destination": "/creative-radar/index.html" },
-    { "source": "/creative-radar/:path*", "destination": "/creative-radar/index.html" },
+    {
+      "source": "/creative-radar",
+      "destination": "/creative-radar/index.html"
+    },
+    {
+      "source": "/creative-radar/",
+      "destination": "/creative-radar/index.html"
+    },
+    {
+      "source": "/creative-radar/:path*",
+      "destination": "/creative-radar/index.html"
+    },
     {
       "source": "/resizer",
       "destination": "/resizer/index.html"
@@ -467,6 +476,18 @@
     {
       "source": "/eng-adult/adults-offer",
       "destination": "/eng-adult/adults-offer/index.html"
+    },
+    {
+      "source": "/email",
+      "destination": "/eng-adult/email-winter/index.html"
+    },
+    {
+      "source": "/email/",
+      "destination": "/eng-adult/email-winter/index.html"
+    },
+    {
+      "source": "/eng-adult/email-winter",
+      "destination": "/eng-adult/email-winter/index.html"
     }
   ],
   "redirects": [
