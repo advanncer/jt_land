@@ -403,7 +403,7 @@ export default function App() {
               </div>
               <form onSubmit={handleSubmitLead} className="mt-4 flex flex-col gap-3">
                 {!showFields && (
-                  <div className="rounded-xl border border-[var(--line)] bg-[var(--soft)] p-4 flex items-start justify-between gap-3">
+                  <div className="rounded-xl border border-[var(--line)] bg-white p-4 flex items-start justify-between gap-3">
                     <div className="text-sm">
                       <div className="font-bold">{name}</div>
                       <div className="text-[var(--grey)]">{rawPhone}</div>
@@ -518,7 +518,7 @@ export default function App() {
           </section>
 
           {REVIEW && (
-            <figure className="mt-12 rounded-2xl bg-[var(--soft)] border border-[var(--line)] p-5">
+            <figure className="mt-12 rounded-2xl bg-white border border-[var(--line)] p-5">
               <blockquote className="text-lg font-medium leading-snug">«{REVIEW.text}»</blockquote>
               <figcaption className="mt-3 text-sm text-[var(--grey)]">
                 {REVIEW.author} — {REVIEW.meta}
@@ -542,7 +542,7 @@ export default function App() {
 
         {/* ═══ ENGLISH TIP ═══ */}
         <section className="px-5 py-8">
-          <div className="rounded-2xl bg-[var(--soft)] border border-[var(--line)] p-5">
+          <div className="rounded-2xl bg-white border border-[var(--line)] p-5">
             <div className="flex items-center gap-1.5 text-xs font-bold tracking-widest text-[#2F5BC4] uppercase">
               <Snowflake size={14} {...ICON} /> English tip
             </div>
