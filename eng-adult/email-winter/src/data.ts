@@ -8,20 +8,47 @@ export const SLOTS: { id: Slot; title: string; note: string; color: 'red' | 'gre
   { id: 'evening', title: 'Ввечері', note: 'або на вихідних', color: 'blue' },
 ];
 
+// Continuation of the email: no repeat of the letter, straight to «choose the time»
 export const HERO = {
   badge: 'Зимове вікно · до 31 грудня',
-  title: 'один пункт зі списку на 2026 ще можна закреслити',
-  subtitle: 'До Нового року ще є кілька тижнів — цього вистачить, щоб «колись вивчу англійську» зрушило з місця.',
-  cta: 'Поставити першу галочку →',
+  titleWithName: (name: string) => `${name}, ваш урок уже під ялинкою`,
+  title: 'Ваш урок уже під ялинкою',
+  subtitle: 'Залишилось обрати час. Три короткі кроки — і пункт «Нарешті заговорити англійською» отримає першу галочку.',
+  cta: 'Обрати час уроку →',
   note: 'Безкоштовно · без картки · 50 хвилин онлайн',
 };
 
-export const NOTEBOOK = {
-  title: 'Мій список на 2026',
-  subtitle: 'Чесна перевірка перед Новим роком',
-  after:
-    'Закреслити його повністю до 31 грудня не вийде, і це нормально. А от зробити перший крок цілком реально: один урок, щоб у 2027 ви зайшли вже з планом.',
-};
+export const HOW = [
+  { title: 'Рівень і мета', text: 'Два питання, щоб викладач підготувався саме під вас.' },
+  { title: 'Час уроку', text: 'Відкрийте подарунок: зранку, вдень чи ввечері.' },
+  { title: 'Підтвердження', text: 'Перевірте контакти — у кабінеті оберете точну дату й годину.' },
+];
+
+export type QuizKey = 'level' | 'goal';
+export const QUIZ: { key: QuizKey; question: string; options: { id: string; label: string; note?: string }[] }[] = [
+  {
+    key: 'level',
+    question: 'Який у вас зараз рівень англійської?',
+    options: [
+      { id: 'zero', label: 'Нуль', note: 'Починаю з чистого аркуша' },
+      { id: 'beginner', label: 'Початковий', note: 'Знаю базові слова й прості фрази' },
+      { id: 'intermediate', label: 'Середній', note: 'Можу підтримати просту розмову' },
+      { id: 'upper', label: 'Вище середнього', note: 'Говорю, але хочу вільніше' },
+    ],
+  },
+  {
+    key: 'goal',
+    question: 'Навіщо вам англійська?',
+    options: [
+      { id: 'work', label: 'Робота' },
+      { id: 'travel', label: 'Подорожі' },
+      { id: 'relocate', label: 'Переїзд' },
+      { id: 'speak', label: 'Просто нарешті заговорити' },
+    ],
+  },
+];
+
+export const LOADER_STAGES = ['Передаємо викладачу ваш рівень', 'Кладемо урок під ялинку'];
 
 export const TIMELINE = [
   { t: "0'", title: 'Знайомство', text: 'Викладач розпитає, навіщо вам англійська: робота, подорожі, переїзд чи «просто нарешті заговорити».' },
