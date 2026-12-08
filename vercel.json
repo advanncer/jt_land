@@ -488,6 +488,26 @@
     {
       "source": "/eng-adult/email-winter",
       "destination": "/eng-adult/email-winter/index.html"
+    },
+    {
+      "source": "/new-year-3",
+      "destination": "/eng-adult/new-year-3/index.html"
+    },
+    {
+      "source": "/new-year-3/",
+      "destination": "/eng-adult/new-year-3/index.html"
+    },
+    {
+      "source": "/new-year-3-v1",
+      "destination": "/eng-adult/new-year-3/index.html"
+    },
+    {
+      "source": "/new-year-3-v1/",
+      "destination": "/eng-adult/new-year-3/index.html"
+    },
+    {
+      "source": "/eng-adult/new-year-3",
+      "destination": "/eng-adult/new-year-3/index.html"
     }
   ],
   "redirects": [

@@ -105,6 +105,10 @@ export default defineConfig({
           __dirname,
           "eng-adult/new-year/index.html",
         ),
+        engAdultNewYear3: resolve(
+          __dirname,
+          "eng-adult/new-year-3/index.html",
+        ),
         engAdultPrivateClub: resolve(
           __dirname,
           "eng-adult/private-club/index.html",
