@@ -705,7 +705,7 @@ export default function App() {
                     disabled={isSubmitting}
                     value={email}
                     onChange={e => setEmail(e.target.value)}
-                    placeholder="name@evo.company"
+                    placeholder="example@gmail.com"
                     className={inputClass}
                   />
                 </div>
