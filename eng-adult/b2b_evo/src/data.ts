@@ -61,8 +61,8 @@ export const STEPS: QuizStep[] = [
     id: 3,
     type: 'email_input',
     question: 'Вкажіть електронну пошту:',
-    subtitle: 'Робоча або особиста пошта',
-    placeholder: 'name@evo.company',
+    subtitle: 'Просто введіть свій email',
+    placeholder: 'example@gmail.com',
     cta: 'Продовжити →',
   },
   {
