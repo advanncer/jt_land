@@ -238,6 +238,18 @@
       "destination": "/eng-adult/main_page_copy/:path*"
     },
     {
+      "source": "/eng-adult/b2b_evo",
+      "destination": "/eng-adult/b2b_evo/index.html"
+    },
+    {
+      "source": "/eng-adult/b2b_evo/:path*",
+      "destination": "/eng-adult/b2b_evo/:path*"
+    },
+    {
+      "source": "/b2b_evo",
+      "destination": "/eng-adult/b2b_evo/index.html"
+    },
+    {
       "source": "/eng-adult/b2b_ukrsib",
       "destination": "/eng-adult/b2b_ukrsib/index.html"
     },
