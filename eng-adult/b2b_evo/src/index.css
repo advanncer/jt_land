@@ -1,0 +1,58 @@
+@import "./ds/styles.css";
+@import "tailwindcss";
+
+/* EVO-inspired minimal palette: near-black ink on white, JustSchool orange as a quiet accent */
+:root {
+  --evo-ink: #100f0d;
+  --evo-ink-hover: #2b2a27;
+  --evo-page: #ffffff;
+  --evo-soft: #f5f5f3;
+  --evo-line: #e6e5e1;
+  --evo-line-strong: #c9c7c1;
+  --evo-muted: #6b6a66;
+}
+
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.step-enter {
+  animation: fadeSlideIn 0.25s var(--ease-out) both;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.animate-spin {
+  animation: spin 0.9s linear infinite;
+}
+
+body {
+  font-family: var(--font-core);
+  background-color: var(--evo-page);
+  overflow-x: hidden;
+  color: var(--evo-ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+input::placeholder {
+  color: #9a9893;
+  font-weight: 500;
+  font-size: 15px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .step-enter,
+  .animate-spin {
+    animation: none;
+  }
+}

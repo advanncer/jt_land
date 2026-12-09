@@ -75,6 +75,10 @@ export default defineConfig({
           __dirname,
           "eng-adult/b2b_ukrsib/index.html",
         ),
+        engAdultB2bEvo: resolve(
+          __dirname,
+          "eng-adult/b2b_evo/index.html",
+        ),
         engAdultB2bMetinvest: resolve(
           __dirname,
           "eng-adult/b2b_metinvest/index.html",
