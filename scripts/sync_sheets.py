@@ -55,6 +55,15 @@ CATEGORIES = [
                 "lead_type": "english-for-children",
                 "description": "Швидкий квіз-лендинг із фокусом на подолання мовного бар'єру та підвищення оцінок у школі.",
                 "analytics": "GA4: quiz_step_reach, form_success\nFB Pixel: Lead"
+            },
+            {
+                "id": "eng-child/season-90",
+                "product": "🎬 Мамо, не пропусти! (90 днів клубів)",
+                "audience": "Батьки дітей (відео-креатив)",
+                "url": "https://lp.justschool.me/eng-child/season-90/?leadType=english-for-children",
+                "lead_type": "english-for-children",
+                "description": "Подарунковий квіз «90 днів розмовних клубів безкоштовно» під відео-креатив. Також доступний короткий аліас /season.",
+                "analytics": "GTM: GTM-P6BDRT25 (quiz_step_reach, season_complete, form_success)\nFB Pixel: 9067851526565677\nCRM: /api/submit"
             }
         ]
     },
@@ -76,13 +85,85 @@ CATEGORIES = [
         "category": "👨‍💼 АНГЛІЙСЬКА ДЛЯ ДОРОСЛИХ (English for Adults)",
         "items": [
             {
+                "id": "eng-adult/adults-offer",
+                "product": "Англійська для дорослих: 1-й урок 0 грн",
+                "audience": "Дорослі студенти (18+), універсальний під усі креативи",
+                "url": "https://lp.justschool.me/eng-adult/adults-offer/?leadType=english-for-adults",
+                "lead_type": "english-for-adults",
+                "description": "Офер від 86 грн/урок (при 4 заняттях на тиждень) з інтерактивним вибором днів та пробним уроком 0 грн. Також доступний короткий аліас /adults.",
+                "analytics": "GTM: GTM-P6BDRT25 (quiz_step_reach, days_selected, form_success)\nFB Pixel: 9067851526565677\nCRM: /api/submit"
+            },
+            {
+                "id": "eng-adult/email-winter",
+                "product": "✉️ Один пункт зі списку на 2026 (Email-реактивація)",
+                "audience": "База повторних лідів (email-розсилка base_winter)",
+                "url": "https://lp.justschool.me/eng-adult/email-winter/?leadType=english-for-adults",
+                "lead_type": "english-for-adults",
+                "description": "Покрокове продовження email-розсилки з інтерактивним чеклистом, відкриттям подарунка та записом на 50-хв пробний урок. Також доступний короткий аліас /email.",
+                "analytics": "GTM: GTM-P6BDRT25 (email_landing_view, quiz_step_reach, checklist_tick, gift_open, form_success)\nFB Pixel: 9067851526565677\nCRM: /api/submit"
+            },
+            {
+                "id": "eng-adult/new-year-3",
+                "product": "🎅 Подарунки від Діда Мороза (3 подарунки, до −50%)",
+                "audience": "Дорослі (18+) та батьки дітей (4–17)",
+                "url": "https://lp.justschool.me/eng-adult/new-year-3/?leadType=english-for-adults",
+                "lead_type": "english-for-adults / english-for-children",
+                "description": "Новорічна воронка з 3 подарунками в мішку (знижка до -50%, пробний урок, розмовні клуби), V2 та V1. Короткі аліаси: /new-year-3, /new-year-3-v1 (та /eng-adult/new-year-3-v1/).",
+                "analytics": "GTM: GTM-P6BDRT25 (quiz_step_reach, form_success)\nFB Pixel: 9067851526565677\nCRM: /api/submit"
+            },
+            {
+                "id": "eng-adult/new-year",
+                "product": "🎅 Подарунки від Діда Мороза (4 подарунки, до −50%)",
+                "audience": "Дорослі (18+) та батьки дітей (4–17)",
+                "url": "https://lp.justschool.me/eng-adult/new-year/?leadType=english-for-adults",
+                "lead_type": "english-for-adults / english-for-children",
+                "description": "Новорічна воронка з 4 подарунками в мішку (знижка до -50%, пробний урок, розмовні клуби, 200 фраз), V2 та V1. Короткі аліаси: /new-year, /new-year-v1 (та /eng-adult/new-year-v1/).",
+                "analytics": "GTM: GTM-P6BDRT25 (quiz_step_reach, form_success)\nFB Pixel: 9067851526565677\nCRM: /api/submit"
+            },
+            {
+                "id": "eng-adult/private-club",
+                "product": "🔐 Клуб JustSchool. Вхід за паролем",
+                "audience": "Дорослі (18+) та батьки дітей (4–17)",
+                "url": "https://lp.justschool.me/eng-adult/private-club/?leadType=english-for-adults",
+                "lead_type": "english-for-adults / english-for-children",
+                "description": "Гейміфікований квіз із фейс-контролем та збором пароля HELLO для персональної пропозиції, V2 та V1. Короткі аліаси: /club, /club-v1 (та /eng-adult/private-club-v1/).",
+                "analytics": "GTM: GTM-P6BDRT25 (quiz_step_reach, password_complete, form_success)\nFB Pixel: 9067851526565677\nCRM: /api/submit"
+            },
+            {
+                "id": "eng-adult/fluent-city",
+                "product": "🎮 FLUENT CITY. Місія: заговорити",
+                "audience": "Дорослі (18+) та батьки дітей (4–17)",
+                "url": "https://lp.justschool.me/eng-adult/fluent-city/?leadType=english-for-adults",
+                "lead_type": "english-for-adults / english-for-children",
+                "description": "Ігровий квіз із 5 місій зі збором бонусів для обміну на подарунки, V2 та V1. Короткі аліаси: /fluent-city, /fluent-city-v1 (та /eng-adult/fluent-city-v1/).",
+                "analytics": "GTM: GTM-P6BDRT25 (quiz_step_reach, form_success)\nFB Pixel: 9067851526565677\nCRM: /api/submit"
+            },
+            {
+                "id": "eng-adult/black-friday-50",
+                "product": "🖤 Black Friday: до −50% (від 1 670 грн/міс)",
+                "audience": "Дорослі (18+) та батьки дітей (4–17)",
+                "url": "https://lp.justschool.me/eng-adult/black-friday-50/?leadType=english-for-adults",
+                "lead_type": "english-for-adults / english-for-children",
+                "description": "Акційний квіз із персональним планом та знижкою до -50% (від 1 670 грн/міс), V2 та V1. Короткі аліаси: /black-friday-50, /black-friday-50-v1 (та /eng-adult/black-friday-50-v1/).",
+                "analytics": "GTM: GTM-P6BDRT25 (quiz_step_reach, form_success)\nFB Pixel: 9067851526565677\nCRM: /api/submit"
+            },
+            {
                 "id": "eng-adult/black-friday",
                 "product": "🖤 Black Friday: Рік англійської (1 670 грн/міс)",
                 "audience": "Дорослі (18+) та батьки дітей (4–17 років)",
-                "url": "https://lp.justschool.me/black-friday",
-                "lead_type": "english-for-adults",
-                "description": "Спеціальна Black Friday воронка за емейл-розсилкою JustSchool: 48 уроків (1 670 грн/міс) + рік розмовних клубів у подарунок (вигода 26 000+ грн), інтерактивний розрахунковий чек, вибір аудиторії (для себе чи для дитини), динамічний квіз-підбір та перехід в онбординг.",
+                "url": "https://lp.justschool.me/eng-adult/black-friday/?leadType=english-for-adults",
+                "lead_type": "english-for-adults / english-for-children",
+                "description": "Спеціальна Black Friday воронка за емейл-розсилкою JustSchool: 48 уроків (1 670 грн/міс) + рік розмовних клубів у подарунок (вигода 26 000+ грн), V2 та V1. Короткі аліаси: /black-friday, /bf, /bf-v1 (та /eng-adult/black-friday-v1/).",
                 "analytics": "GA4: quiz_step_reach, form_success\nFB Pixel: 9067851526565677\nGTM: GTM-P6BDRT25\nCRM: Creatio, Supabase, NocoDB"
+            },
+            {
+                "id": "eng-adult/b2b_evo",
+                "product": "B2B Англійська: EVO",
+                "audience": "Співробітники холдингу EVO",
+                "url": "https://lp.justschool.me/eng-adult/b2b_evo/?leadType=english-for-adults",
+                "lead_type": "english-for-adults-b2b",
+                "description": "Корпоративний квіз JustSchool × EVO для співробітників холдингу без створення угод у Creatio, збереження в Google Sheets. Також доступний короткий аліас /b2b_evo.",
+                "analytics": "GTM: GTM-P6BDRT25 (quiz_step_reach, form_success)\nFB Pixel: 9067851526565677\nCRM: Google Sheets (EVO)"
             },
             {
                 "id": "eng-adult/b2b_ukrsib",
@@ -106,9 +187,9 @@ CATEGORIES = [
                 "id": "eng-adult/b2b_brsm",
                 "product": "B2B Англійська: БРСМ-Нафта",
                 "audience": "Співробітники мережі АЗК БРСМ-Нафта",
-                "url": "https://lp.justschool.me/b2b_brsm",
+                "url": "https://lp.justschool.me/eng-adult/b2b_brsm/?leadType=english-for-adults",
                 "lead_type": "english-for-adults-b2b",
-                "description": "Корпоративний квіз JustSchool × БРСМ-Нафта: фірмовий янтарно-чорний дизайн, опитування без редіректу в онбординг, збереження у вкладку 'БРСМ-Нафта' Google Таблиці.",
+                "description": "Корпоративний квіз JustSchool × БРСМ-Нафта: фірмовий янтарно-чорний дизайн, опитування без редіректу в онбординг, збереження у вкладку 'БРСМ-Нафта' Google Таблиці. Також доступний короткий аліас /b2b_brsm.",
                 "analytics": "FB Pixel: Lead, Purchase\nGTM: GTM-P6BDRT25\nCRM: Google Sheets (БРСМ-Нафта)"
             },
             {
@@ -167,57 +248,63 @@ CATEGORIES = [
             },
             {
                 "id": "eng-adult/lp-check-up",
-                "product": "Англійська для дорослих",
-                "audience": "Дорослі (комплексний тест)",
-                "url": "https://lp.justschool.me/eng-adult/lp-check-up/?leadType=english-for-adults",
-                "lead_type": "english-for-adults",
-                "description": "Комплексний мовний чек-ап із детальним тестом граматики, словникового запасу та аудіювання.",
-                "analytics": "GA4: quiz_step_reach, form_success\nFB Pixel: Lead"
+                "product": "",
+                "audience": "",
+                "url": "",
+                "lead_type": "",
+                "description": "",
+                "analytics": "",
+                "skip_updated_at": True
             },
             {
                 "id": "eng-adult/lp-check-up-dark",
-                "product": "Англійська для дорослих",
-                "audience": "Дорослі (A/B темна тема)",
-                "url": "https://lp.justschool.me/eng-adult/lp-check-up-dark/?leadType=english-for-adults",
-                "lead_type": "english-for-adults",
-                "description": "Преміум темна версія мовного чек-апу для спліт-тестування конверсії.",
-                "analytics": "GA4: quiz_step_reach, form_success\nFB Pixel: Lead"
+                "product": "",
+                "audience": "",
+                "url": "",
+                "lead_type": "",
+                "description": "",
+                "analytics": "",
+                "skip_updated_at": True
             },
             {
                 "id": "eng-adult/lp-reviews",
-                "product": "Англійська для дорослих",
-                "audience": "Дорослі (соціальний доказ)",
-                "url": "https://lp.justschool.me/eng-adult/lp-reviews/?leadType=english-for-adults",
-                "lead_type": "english-for-adults",
-                "description": "Квіз-лендинг із великою кількістю відгуків реальних учнів, кейсів та інтерактивних запитань.",
-                "analytics": "GA4: quiz_step_reach, form_success\nFB Pixel: Lead"
+                "product": "",
+                "audience": "",
+                "url": "",
+                "lead_type": "",
+                "description": "",
+                "analytics": "",
+                "skip_updated_at": True
             },
             {
                 "id": "eng-adult/lp-js-adult",
-                "product": "Англійська для дорослих",
-                "audience": "Дорослі початківці",
-                "url": "https://lp.justschool.me/eng-adult/lp-js-adult/?leadType=english-for-adults",
-                "lead_type": "english-for-adults",
-                "description": "Швидкий базовий квіз із сегментацією за цілями (робота, переїзд, подорожі, розмовна практика).",
-                "analytics": "GA4: quiz_step_reach, form_success\nFB Pixel: Lead"
+                "product": "",
+                "audience": "",
+                "url": "",
+                "lead_type": "",
+                "description": "",
+                "analytics": "",
+                "skip_updated_at": True
             },
             {
                 "id": "eng-adult/lp1",
-                "product": "Англійська для дорослих",
-                "audience": "Загальна доросла аудиторія",
-                "url": "https://lp.justschool.me/eng-adult/lp1/?leadType=english-for-adults",
-                "lead_type": "english-for-adults",
-                "description": "Класичний 15-кроковий квіз JustSchool із детальною кваліфікацією ліда.",
-                "analytics": "GA4: quiz_step_reach, form_success\nFB Pixel: Lead"
+                "product": "",
+                "audience": "",
+                "url": "",
+                "lead_type": "",
+                "description": "",
+                "analytics": "",
+                "skip_updated_at": True
             },
             {
                 "id": "eng-adult/lp1-tg",
-                "product": "Англійська для дорослих",
-                "audience": "Трафік на Telegram-воронку",
-                "url": "https://lp.justschool.me/eng-adult/lp1-tg/?leadType=english-for-adults",
-                "lead_type": "english-for-adults",
-                "description": "Квіз із перенаправленням та видачею подарунка через Telegram-бота після проходження.",
-                "analytics": "GA4: quiz_step_reach, form_success\nFB Pixel: Lead"
+                "product": "",
+                "audience": "",
+                "url": "",
+                "lead_type": "",
+                "description": "",
+                "analytics": "",
+                "skip_updated_at": True
             },
             {
                 "id": "eng-adult/lp_pains",
@@ -230,12 +317,13 @@ CATEGORIES = [
             },
             {
                 "id": "eng-adult/main",
-                "product": "Англійська для дорослих",
-                "audience": "Органічний / Прямий трафік",
-                "url": "https://lp.justschool.me/eng-adult/main/?leadType=english-for-adults",
-                "lead_type": "english-for-adults",
-                "description": "Головна презентаційна сторінка школи для дорослих з описом методики та формою запису на пробний урок.",
-                "analytics": "GA4, FB Pixel"
+                "product": "",
+                "audience": "",
+                "url": "",
+                "lead_type": "",
+                "description": "",
+                "analytics": "",
+                "skip_updated_at": True
             }
         ]
     },
@@ -271,12 +359,13 @@ CATEGORIES = [
             },
             {
                 "id": "free-products/combo-lead-magnit",
-                "product": "Безкоштовний лід-магніт",
-                "audience": "Холодний трафік на корисні матеріали",
-                "url": "https://lp.justschool.me/free-products/combo-lead-magnit/?leadType=english-for-adults",
-                "lead_type": "english-for-adults",
-                "description": "Лендинг роздачі комбо-паку безкоштовних навчальних гайдів та матеріалів в обмін на контакти.",
-                "analytics": "GA4, FB Pixel: Lead"
+                "product": "",
+                "audience": "",
+                "url": "",
+                "lead_type": "",
+                "description": "",
+                "analytics": "",
+                "skip_updated_at": True
             }
         ]
     },
@@ -334,7 +423,7 @@ def sync():
                 item["lead_type"],
                 item["description"],
                 item["analytics"],
-                updated_at
+                "" if item.get("skip_updated_at") else updated_at
             ])
         rows.append(["", "", "", "", "", "", "", ""]) # Spacer
         
