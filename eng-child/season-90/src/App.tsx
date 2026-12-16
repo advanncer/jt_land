@@ -231,7 +231,7 @@ export default function App() {
               <span className="badge">Старт сезону{SEASON.startLabel ? ` · ${SEASON.startLabel}` : ''}</span>
               <h1 className="text-[2.6rem] leading-[1] font-black">{HERO.title}</h1>
               <p className="text-lg font-bold leading-snug">{HERO.subtitle}</p>
-              <p className="text-[15px] leading-snug text-[var(--muted)]">{HERO.text}</p>
+              <p className="text-[15px] leading-snug text-white">{HERO.text}</p>
               <div className="card p-3.5 flex flex-col gap-2.5">
                 <p className="font-black text-lg leading-tight">
                   90 днів — <span className="text-[var(--red)]">розмовних клубів у подарунок</span>
@@ -241,7 +241,7 @@ export default function App() {
               <button id="hero-start-btn" type="button" className="cta" onClick={() => goTo(1)}>
                 {HERO.cta}
               </button>
-              <p className="text-sm text-center text-[var(--muted)] -mt-1">{HERO.note}</p>
+              <p className="text-sm text-center text-white -mt-1">{HERO.note}</p>
             </section>
           )}
 
@@ -253,7 +253,7 @@ export default function App() {
                 <p className="text-xs font-semibold text-[var(--ink)] mt-2 text-center">Кожна відповідь додає дні до сезону вашої дитини</p>
               </div>
               <h2 className="text-[1.75rem] leading-tight font-black mt-2">{q.question}</h2>
-              {q.subtitle && <p className="text-[var(--muted)] -mt-1">{q.subtitle}</p>}
+              {q.subtitle && <p className="text-white -mt-1">{q.subtitle}</p>}
               <div className="grid gap-2.5">
                 {q.options.map((o) => {
                   const selected = q.multi ? interests.includes(o.label) : answers[q.key] === o.label;
@@ -385,7 +385,7 @@ export default function App() {
               {/* Name stays in the nominative: Ukrainian names can't be declined reliably in code */}
               <h1 className="text-[2.4rem] leading-[1.02] font-black">Місце заброньовано!</h1>
               <p className="text-xl font-bold">{childName.trim()} вже в сезоні розмовних клубів.</p>
-              <p className="text-[var(--muted)]">Переходимо до особистого кабінету…</p>
+              <p className="text-white">Переходимо до особистого кабінету…</p>
             </section>
           )}
         </main>
