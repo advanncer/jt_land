@@ -520,6 +520,18 @@
     {
       "source": "/eng-adult/new-year-3",
       "destination": "/eng-adult/new-year-3/index.html"
+    },
+    {
+      "source": "/season",
+      "destination": "/eng-child/season-90/index.html"
+    },
+    {
+      "source": "/season/",
+      "destination": "/eng-child/season-90/index.html"
+    },
+    {
+      "source": "/eng-child/season-90",
+      "destination": "/eng-child/season-90/index.html"
     }
   ],
   "redirects": [

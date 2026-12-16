@@ -129,6 +129,10 @@ export default defineConfig({
           __dirname,
           "eng-adult/email-winter/index.html",
         ),
+        engChildSeason90: resolve(
+          __dirname,
+          "eng-child/season-90/index.html",
+        ),
       },
     },
   },
