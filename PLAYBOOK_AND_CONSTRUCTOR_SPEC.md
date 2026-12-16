@@ -37,7 +37,8 @@
 4. **Дві ключові варіації першого екрана (BF0 vs BF1 / V2 vs V1):**
    * **Варіація V1 (Коротка / «В один екран» / BF1):** Максимально сфокусований перший екран без скролу. Містить: компактний бейдж акції, чистий візуальний банер (без фейкових намальованих кнопок!), велику контрастну інтерактивну кнопку дії прямо під банером (`Розпочати зараз →`), компактний перемикач аудиторії (`Для дорослих` / `Для дитини`) та 3 короткі буліти довіри. Дає максимальний CTR переходу в квіз.
    * **Варіація V2 (Повна детальна / Standard / BF0):** Повноцінний лендинг на кроці `step === 0`. Містить: Hero-картку з оффером і ціною, банер, перемикач аудиторії, блок «Що входить у програму», картки переваг/бонусів (наприклад, розмовні клуби), блок живих відгуків студентів та фіксовану/повторну кнопку старту квізу. Підходить для холоднішої аудиторії або email-трафіку, якому потрібно більше деталей перед стартом.
-5. **Чистота маршрутів (Route-based Variants):** Замість складних GET-параметрів перемикання версій (`?v=1`, `?v=standard`), кожна бойова варіація повинна мати власний чистий URL-маршрут (наприклад, `/black-friday` для повної версії та `/bf-v1` для короткої версії в 1 екран), щоб медіабайєри могли лити трафік без ризику поломки параметрів.
+5. **Чистота маршрутів (Route-based Variants):** Замість складних GET-параметрів перемикання версій (`?v=1`, `?v=standard`), кожна бойова варіація повинна мати власний чистий URL-маршрут, щоб медіабайєри могли лити трафік без ризику поломки параметрів.
+6. **Основний маршрут = аудиторія + назва папки:** англійська для дорослих — `/eng-adult/<папка>` (код у `eng-adult/<папка>`), для дітей — `/eng-child/<папка>` (код у `eng-child/<папка>`). Коротка версія в 1 екран — той самий маршрут з `-v1` (`/eng-adult/<папка>-v1`). Так за URL одразу видно, де лежить код, і ленди легко знайти та зіставити. Короткий маркетинговий аліас (`/season`, `/club`) — лише додатково до основного маршруту.
 6. **Динамічний `leadType`:** Якщо воронка підтримує декілька напрямів (наприклад, дорослі та діти), перемикач аудиторії на сторінці автоматично оновлює GET-параметр `?leadType=english-for-adults` або `?leadType=english-for-children` через `window.history.replaceState` і підставляє відповідний набір питань квізу.
 
 ### 1.2. Типова анатомія кроків квіз-воронки (State Machine)
@@ -518,7 +519,7 @@ npm run dev
    * *B2B корпоративна (як `/b2b_ukrsib`)* або *B2B калькулятор (як `/b2b_calc`)*.
 3. **Аудиторія та `leadType`:** дорослі (`english-for-adults`), діти (`english-for-children`), або перемикач обох.
 4. **Куди веде форма в кінці:** стандартний редірект в онбординг JustSchool або перехід у Telegram (`https://t.me/...`) + запис у Google Таблицю.
-5. **Назва route на Vercel:** наприклад `/summer-sale` або `/bf-v1`.
+5. **Назва папки:** наприклад `summer-sale`. Маршрут формується з неї автоматично: `/eng-adult/summer-sale` (V1 — `/eng-adult/summer-sale-v1`) або `/eng-child/summer-sale` для дитячих лендингів. За потреби — додатковий короткий аліас.
 
 ---
 
@@ -527,7 +528,7 @@ npm run dev
 #### Промпт №1: Створення нового акційного лендингу-квізу з листа або референсу
 ```text
 Проскануй цей лист / референс: [ВСТАВИТИ URL АБО ТЕКСТ ОФФЕРА].
-Необхідно зібрати за нашою методикою лендинг-квіз у папці `eng-adult/[назва-папки]` і вивести його на маршрут `/[назва-route]`.
+Необхідно зібрати за нашою методикою лендинг-квіз у папці `eng-adult/[назва-папки]` (для дітей — `eng-child/[назва-папки]`) і вивести його на основний маршрут `/eng-adult/[назва-папки]` (для дітей — `/eng-child/[назва-папки]`). Короткий аліас — лише якщо потрібен додатково.
 
 Вимоги:
 1. Використовуй нашу дизайн-систему `ds/` (як у `eng-adult/quiz-plan-v2` та `eng-adult/black-friday`), повний адаптив mobile-first для всіх пристроїв.
@@ -540,7 +541,7 @@ npm run dev
 
 #### Промпт №2: Створення короткої версії лендингу в 1 екран (Варіація V1 / BF1)
 ```text
-Зроби коротку варіацію цього лендингу на окремому чистому маршруті `/[назва-route-v1]` (без перемикання у GET-параметрах і без тумблера в шапці), де весь перший екран поміщається в один мобільний екран (100dvh):
+Зроби коротку варіацію цього лендингу на окремому чистому маршруті `/eng-adult/[назва-папки]-v1` (для дітей — `/eng-child/[назва-папки]-v1`) (без перемикання у GET-параметрах і без тумблера в шапці), де весь перший екран поміщається в один мобільний екран (100dvh):
 1. На банері не повинно бути намальованої кнопки — використовуй чистий банер `[шлях до файлу банера]`, оптимізуй його під мобайл і десктоп.
 2. Одразу під банером у темній картці розмісти велику контрастну кнопку дії «Розпочати зараз →», яка запускає квіз.
 3. Нижче додай компактний перемикач аудиторії (Для дорослих / Для дитини) та 3 короткі плашки переваг.
@@ -585,7 +586,7 @@ You are working in the `justschool-funnel` repository (`https://lp.justschool.me
 1. **Multi-Page Vite App:** Every landing page lives in its own folder with an `index.html`, `src/main.tsx`, and `src/App.tsx`.
 2. **Registration:** Every new landing MUST be registered in TWO places:
    - `vite.config.ts` -> `build.rollupOptions.input`
-   - `vercel.json` -> `rewrites` (clean routes without relying on messy GET parameters for variant switching).
+   - `vercel.json` -> `rewrites`. **Canonical route = audience prefix + folder name:** adult English landings live at `/eng-adult/<folder>` (folder `eng-adult/<folder>`), children's at `/eng-child/<folder>` (folder `eng-child/<folder>`). The short version in one screen is the same route with `-v1` (`/eng-adult/<folder>-v1`). Register each with and without a trailing slash. A short marketing alias (e.g. `/season`, `/club`) is optional and only in addition to the canonical route; never use GET-parameter variant toggles.
 3. **Design System (`ds/`):** Always use the JustSchool Design System tokens and components located in `eng-adult/quiz-plan-v2/src/ds/` (or `eng-adult/black-friday/src/ds/`). Primary font: `Montserrat`. Warm page background: `var(--surface-page-warm)` (`#FFF5EB`), brand primary: `var(--brand)` (`#F56600`).
 4. **Banner Optimization:** Always compress hero banners into optimized JPEGs (`< 300 KB`) with separate desktop (`1920px`) and mobile (`1100px`) assets rendered via `<picture>`.
 

@@ -10,7 +10,7 @@ For the full master documentation, catalog of funnels, prompt templates, B2B arc
 1. **Multi-Page Vite App:** Every landing page lives in its own folder with an `index.html`, `src/main.tsx`, and `src/App.tsx`.
 2. **Registration:** Every new landing MUST be registered in TWO places:
    - `vite.config.ts` -> `build.rollupOptions.input`
-   - `vercel.json` -> `rewrites` (always use clean dedicated routes such as `/black-friday` and `/bf-v1` rather than relying on GET-parameter variant toggles).
+   - `vercel.json` -> `rewrites`. **Canonical route = audience prefix + folder name:** adult English landings live at `/eng-adult/<folder>` (folder `eng-adult/<folder>`), children's at `/eng-child/<folder>` (folder `eng-child/<folder>`). The short version in one screen is the same route with `-v1` (`/eng-adult/<folder>-v1`). Register each with and without a trailing slash. A short marketing alias (e.g. `/season`, `/club`) is optional and only in addition to the canonical route; never use GET-parameter variant toggles.
 3. **Design System (`ds/`):** Always use the JustSchool Design System tokens and components located in `eng-adult/quiz-plan-v2/src/ds/` and `eng-adult/black-friday/src/ds/`.
    - Primary font: `Montserrat` (`--font-core`).
    - Page background: `var(--surface-page-warm)` (`#FFF5EB`).
