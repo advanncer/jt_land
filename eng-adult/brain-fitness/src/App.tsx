@@ -1,12 +1,11 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { ChevronDown, Mail, MessageCircle, Send, Sparkles } from 'lucide-react';
+import { ChevronDown, Sparkles } from 'lucide-react';
 import PhoneInput from './PhoneInput';
 import logoBlack from './ds/assets/logo-horizontal-black.svg';
 import DayPage from './Day';
 import { EXERCISES } from './exerciseList';
 import Rings from './Rings';
-import { CHANNELS, CHANNEL_IN, DISCLAIMER, EXERCISE_TITLES, FAQ, FOR_WHOM, HERO, HOW, LEVELS, MINUTES, PRAISE, PRIVACY_URL, SCALES, WEEK } from './data';
-import type { Channel } from './data';
+import { DISCLAIMER, EXERCISE_TITLES, FAQ, FOR_WHOM, HERO, HOW, LEVELS, MINUTES, PRAISE, PRIVACY_URL, SCALES, WEEK } from './data';
 import { DIALOGUE_ID, LEAD_TYPE, QUIZ_NAME, SEGMENT, basePath, push, readStore, strengths, toScores, writeStore } from './lib';
 import type { Scores } from './lib';
 
@@ -23,7 +22,6 @@ interface Progress {
 const STORE_KEY = 'bf_warmup';
 const BASELINE_KEY = 'bf_baseline'; // only the three ring values, for the day-7 «було / стало»
 const EMPTY: Progress = { stage: 'landing', ex: 0, exScores: [], level: '', minutes: '', skipQuiz: false };
-const CHANNEL_ICONS = { viber: MessageCircle, telegram: Send, email: Mail };
 
 export default function App() {
   const dayMatch = window.location.pathname.match(/\/day-([1-7])\/?$/);
@@ -41,7 +39,6 @@ function Main() {
   const [openFaq, setOpenFaq] = useState<number | null>(null);
   const heroCta = useRef<HTMLButtonElement>(null);
 
-  const [channel, setChannel] = useState<Channel | null>(null);
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [rawPhone, setRawPhone] = useState('');
@@ -124,13 +121,12 @@ function Main() {
     return () => clearTimeout(t);
   }, [praise]);
 
-  const needEmail = channel === 'email';
-  const canSubmit = !!channel && !!name.trim() && isPhoneValid && (!needEmail || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()));
+  const canSubmit = !!name.trim() && isPhoneValid && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (isSubmitting) return; // double-submission guard
-    if (!canSubmit || !channel) return;
+    if (!canSubmit) return;
     setIsSubmitting(true);
     const params = new URLSearchParams(window.location.search);
     const id = (crypto.randomUUID?.() || String(Date.now())).replace(/-/g, '').slice(0, 12);
@@ -143,7 +139,7 @@ function Main() {
       `Розминка: ${scoreLine}`,
       `Рівень англійської: ${p.level || 'не вказано'}`,
       `Час на день: ${p.minutes || 'не вказано'}`,
-      `Канал доставки: ${CHANNELS.find((c) => c.id === channel)?.label}`,
+      'Канал доставки: Email',
       `skip_quiz: ${p.skipQuiz}`,
       `Креатив (utm_content): ${params.get('utm_content') || 'не вказано'}`,
     ].join(' ||| ');
@@ -158,7 +154,7 @@ function Main() {
       dialogueId: DIALOGUE_ID,
       quiz_name: QUIZ_NAME,
       segment: SEGMENT,
-      delivery_channel: channel,
+      delivery_channel: 'email',
       skip_quiz: p.skipQuiz,
       program_id: id,
       utm_source: params.get('utm_source'),
@@ -181,7 +177,7 @@ function Main() {
     try {
       const res = await fetch('/api/submit', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
       if (res.ok) {
-        push({ event: 'form_success', channel, skip_quiz: p.skipQuiz });
+        push({ event: 'form_success', channel: 'email', skip_quiz: p.skipQuiz });
         window.fbq?.('track', 'Lead');
       }
     } catch {
@@ -236,12 +232,29 @@ function Main() {
               <h2 id="week-title" className="section-title">
                 Що вас чекає за 7 днів
               </h2>
-              <ol className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              <p className="text-[var(--muted)] -mt-2 mb-5 text-center">Один лист на день — вправа на 5 хвилин і кілька нових слів.</p>
+              <ol className="cal grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
                 {WEEK.map((d, i) => (
-                  <li key={d.title} className="card p-5">
-                    <span className="text-[16px] font-semibold text-[var(--teal)]">День {i + 1}</span>
-                    <h3 className="font-serif text-[21px] mt-1">{d.title}</h3>
-                    <p className="text-[var(--muted)] mt-1">{d.text}</p>
+                  <li key={d.title} className={`cal-leaf ${i === 6 ? 'cal-leaf--final' : ''}`}>
+                    <div className="cal-date" aria-hidden="true">
+                      <span className="cal-head">{i === 6 ? 'Фініш' : 'День'}</span>
+                      <span className="cal-num">{i + 1}</span>
+                    </div>
+                    <div className="cal-body">
+                      <h3 className="font-serif text-[20px] leading-snug">
+                        <span className="sr-only">День {i + 1}. </span>
+                        {d.title}
+                      </h3>
+                      <p className="text-[var(--muted)] mt-1">{d.text}</p>
+                      <p className="cal-focus">
+                        {d.focus.map((f) => (
+                          <span key={f} className="cal-tag">
+                            <span className="cal-dot" style={{ background: SCALES[f].color }} aria-hidden="true" />
+                            {SCALES[f].label}
+                          </span>
+                        ))}
+                      </p>
+                    </div>
                   </li>
                 ))}
               </ol>
@@ -381,21 +394,6 @@ function Main() {
         <main className="col-narrow py-6 flex flex-col gap-5">
           <h1 className="font-serif text-[30px] leading-tight">Куди надсилати щоденні вправи?</h1>
           <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-            <div className="grid gap-2.5" role="radiogroup" aria-label="Канал доставки">
-              {CHANNELS.map((c) => {
-                const Icon = CHANNEL_ICONS[c.id];
-                const on = channel === c.id;
-                return (
-                  <button key={c.id} type="button" role="radio" aria-checked={on} disabled={isSubmitting} onClick={() => setChannel(c.id)} className={`choice choice--row gap-4 ${on ? 'is-on' : ''}`}>
-                    <Icon size={26} strokeWidth={1.75} aria-hidden="true" className="text-[var(--teal)]" />
-                    <span className="flex-1 text-left">
-                      <span className="block font-semibold">{c.label}</span>
-                      <span className="block text-[16px] text-[var(--muted)] font-normal">{c.note}</span>
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
             <label className="block">
               <span className="label">Імʼя</span>
               <input id="lead-name" type="text" value={name} onChange={(e) => setName(e.target.value)} disabled={isSubmitting} required autoComplete="name" className="field disabled:opacity-50" />
@@ -414,8 +412,9 @@ function Main() {
               />
             </div>
             <label className="block">
-              <span className="label">Email {needEmail ? '' : <span className="font-normal text-[var(--muted)]">— за бажанням</span>}</span>
-              <input id="lead-email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} disabled={isSubmitting} required={needEmail} autoComplete="email" className="field disabled:opacity-50" />
+              <span className="label">Email</span>
+              <input id="lead-email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} disabled={isSubmitting} required autoComplete="email" className="field disabled:opacity-50" />
+              <span className="block mt-1.5 text-[16px] text-[var(--muted)]">Сюди щоранку надсилатимемо вправу дня.</span>
             </label>
             <button id="lead-submit" type="submit" className="btn btn--accent" disabled={isSubmitting || !canSubmit}>
               {isSubmitting ? 'Відкриваємо доступ...' : 'Почати програму безкоштовно →'}
@@ -438,7 +437,7 @@ function Main() {
           <a id="day1-link" className="btn btn--accent" href={`${basePath()}/day-1${cid ? `?cid=${cid}` : ''}`}>
             Почати день 1 →
           </a>
-          <p className="text-[var(--muted)]">Наступні дні прийдуть у {channel ? CHANNEL_IN[channel] : 'обраний канал'} щодня.</p>
+          <p className="text-[var(--muted)]">Наступні дні прийдуть на {email.trim() || 'вашу пошту'} щоранку.</p>
         </main>
       )}
     </div>

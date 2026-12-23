@@ -111,14 +111,6 @@ export const EXERCISE_TITLES = [
 export const LEVELS = ['З нуля', 'Трохи памʼятаю зі школи', 'Розумію, але не говорю', 'Говорю'];
 export const MINUTES = ['5 хв', '10 хв', '15+ хв'];
 
-export type Channel = 'viber' | 'telegram' | 'email';
-export const CHANNELS: { id: Channel; label: string; note: string }[] = [
-  { id: 'viber', label: 'Viber', note: 'Вправа щоранку в чаті' },
-  { id: 'telegram', label: 'Telegram', note: 'Вправа щоранку в боті' },
-  { id: 'email', label: 'Email', note: 'Лист із вправою щодня' },
-];
-export const CHANNEL_IN: Record<Channel, string> = { viber: 'Viber', telegram: 'Telegram', email: 'пошту' };
-
 // ─── Landing ──────────────────────────────────────────────────────────────
 export const HERO = {
   badge: 'Безкоштовно · 7 днів · 5 хвилин на день',
@@ -128,19 +120,20 @@ export const HERO = {
   skip: 'Отримати програму без розминки →',
 };
 
-export const WEEK = [
-  { title: 'Розминка й перші слова', text: 'Знайомимося з форматом: 5 хвилин, кілька слів і вправа на увагу.' },
-  { title: 'Памʼять на слова', text: 'Запамʼятовуємо групи слів через образи й історії.' },
-  { title: 'Увага до деталей', text: 'Вправи на зосередженість і уважне читання.' },
-  { title: 'Асоціації', text: 'Звʼязуємо нові слова з тим, що вже знаємо.' },
-  { title: 'Слухаємо й повторюємо', text: 'Тренуємо слух і вимову на коротких фразах.' },
-  { title: 'Логіка й ряди', text: 'Дні, місяці, числа — англійською й без поспіху.' },
-  { title: 'Повторна розминка', text: 'Порівнюємо «було / стало» по трьох кільцях.' },
+// Focus of each day (scale keys) — coloured dots on the calendar leaves
+export const WEEK: { title: string; text: string; focus: Scale[] }[] = [
+  { title: 'Розминка й перші слова', text: 'Знайомимося з форматом: 5 хвилин, кілька слів і вправа на увагу.', focus: ['attention'] },
+  { title: 'Памʼять на слова', text: 'Запамʼятовуємо групи слів через образи й історії.', focus: ['memory'] },
+  { title: 'Увага до деталей', text: 'Вправи на зосередженість і уважне читання.', focus: ['attention'] },
+  { title: 'Асоціації', text: 'Звʼязуємо нові слова з тим, що вже знаємо.', focus: ['associations'] },
+  { title: 'Слухаємо й повторюємо', text: 'Тренуємо слух і вимову на коротких фразах.', focus: ['memory', 'attention'] },
+  { title: 'Логіка й ряди', text: 'Дні, місяці, числа — англійською й без поспіху.', focus: ['associations'] },
+  { title: 'Повторна розминка', text: 'Порівнюємо «було / стало» по трьох кільцях.', focus: ['memory', 'attention', 'associations'] },
 ];
 
 export const HOW = [
   { title: 'Розминка', text: '3 хвилини: пʼять коротких вправ і ваші три кільця.' },
-  { title: 'Програма у Viber, Telegram або Email', text: 'Оберіть, куди надсилати щоденну вправу.' },
+  { title: 'Програма на пошту', text: 'Щоранку — лист із вправою дня й посиланням на неї.' },
   { title: '5 хвилин на день', text: 'Одна вправа й кілька нових слів — у зручний для вас час.' },
 ];
 
