@@ -133,6 +133,10 @@ export default defineConfig({
           __dirname,
           "eng-child/season-90/index.html",
         ),
+        engAdultBrainFitness: resolve(
+          __dirname,
+          "eng-adult/brain-fitness/index.html",
+        ),
       },
     },
   },

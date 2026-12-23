@@ -604,6 +604,30 @@
     {
       "source": "/eng-child/season-90/",
       "destination": "/eng-child/season-90/index.html"
+    },
+    {
+      "source": "/eng-adult/brain-fitness",
+      "destination": "/eng-adult/brain-fitness/index.html"
+    },
+    {
+      "source": "/eng-adult/brain-fitness/",
+      "destination": "/eng-adult/brain-fitness/index.html"
+    },
+    {
+      "source": "/eng-adult/brain-fitness/day-:n",
+      "destination": "/eng-adult/brain-fitness/index.html"
+    },
+    {
+      "source": "/brain",
+      "destination": "/eng-adult/brain-fitness/index.html"
+    },
+    {
+      "source": "/brain/",
+      "destination": "/eng-adult/brain-fitness/index.html"
+    },
+    {
+      "source": "/brain/day-:n",
+      "destination": "/eng-adult/brain-fitness/index.html"
     }
   ],
   "redirects": [
