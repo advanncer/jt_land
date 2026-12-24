@@ -141,6 +141,10 @@ export default defineConfig({
           __dirname,
           "eng-adult/brain-fitness/index.html",
         ),
+        engAdultNyWindows: resolve(
+          __dirname,
+          "eng-adult/ny-windows/index.html",
+        ),
       },
     },
   },

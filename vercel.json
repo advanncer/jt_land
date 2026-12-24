@@ -652,6 +652,22 @@
     {
       "source": "/brain/day-:n",
       "destination": "/eng-adult/brain-fitness/index.html"
+    },
+    {
+      "source": "/eng-adult/ny-windows",
+      "destination": "/eng-adult/ny-windows/index.html"
+    },
+    {
+      "source": "/eng-adult/ny-windows/",
+      "destination": "/eng-adult/ny-windows/index.html"
+    },
+    {
+      "source": "/ny-windows",
+      "destination": "/eng-adult/ny-windows/index.html"
+    },
+    {
+      "source": "/ny-windows/",
+      "destination": "/eng-adult/ny-windows/index.html"
     }
   ],
   "redirects": [
