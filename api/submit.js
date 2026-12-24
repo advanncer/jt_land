@@ -4,6 +4,7 @@ import {
   saveLeadToMetinvestSheet,
   saveLeadToBrsmSheet,
   saveLeadToEvoSheet,
+  saveLeadToKyivstarSheet,
   saveLeadToJobJustTechSheet,
   saveLeadToB2bCalcSheet,
 } from "./googleSheets.js";
@@ -265,6 +266,7 @@ export default async function handler(request, response) {
     data.dialogueId === "b2b_ukrsib" ||
       data.dialogueId === "b2b_metinvest" ||
       data.dialogueId === "b2b_evo" ||
+      data.dialogueId === "b2b_kyivstar" ||
       data.dialogueId === "b2b_brsm" ||
       data.dialogueId === "b2b_calc" ||
       data.dialogueId === "b2b_calc_demo" ||
@@ -273,6 +275,7 @@ export default async function handler(request, response) {
         (dialogueUrl.includes("/b2b_ukrsib") ||
           dialogueUrl.includes("/b2b_metinvest") ||
           dialogueUrl.includes("/b2b_evo") ||
+          dialogueUrl.includes("/b2b_kyivstar") ||
           dialogueUrl.includes("/b2b_brsm") ||
           dialogueUrl.includes("/b2b_calc") ||
           dialogueUrl.includes("/b2b-calc") ||
@@ -356,6 +359,19 @@ export default async function handler(request, response) {
       }),
     );
   }
+  // 2c. If it's Kyivstar B2B lead, save to Київстар sheet directly via Service Account
+  else if (
+    data.dialogueId === "b2b_kyivstar" ||
+    (dialogueUrl && dialogueUrl.includes("/b2b_kyivstar")) ||
+    (data.company && data.company.includes("Київстар"))
+  ) {
+    console.log("Processing direct Google Sheet insertion for Kyivstar B2B...");
+    promises.push(
+      saveLeadToKyivstarSheet(data).then((res) => {
+        return { service: "KyivstarGoogleSheets", ...res };
+      }),
+    );
+  }
   // 3. If it's Metinvest B2B lead, save to Metinvest sheet directly via Service Account
   else if (
     data.dialogueId === "b2b_metinvest" ||
@@ -406,6 +422,7 @@ export default async function handler(request, response) {
     data.dialogueId === "b2b_brsm" ||
       data.dialogueId === "b2b_metinvest" ||
       data.dialogueId === "b2b_evo" ||
+      data.dialogueId === "b2b_kyivstar" ||
       data.dialogueId === "b2b_ukrsib" ||
       data.dialogueId === "b2b_calc" ||
       data.dialogueId === "b2b_calc_demo" ||
@@ -413,6 +430,7 @@ export default async function handler(request, response) {
         (dialogueUrl.includes("/b2b_brsm") ||
           dialogueUrl.includes("/b2b_metinvest") ||
           dialogueUrl.includes("/b2b_evo") ||
+          dialogueUrl.includes("/b2b_kyivstar") ||
           dialogueUrl.includes("/b2b_ukrsib") ||
           dialogueUrl.includes("/b2b_calc") ||
           dialogueUrl.includes("/b2b-calc") ||
@@ -457,6 +475,7 @@ export default async function handler(request, response) {
       data.dialogueId === "b2b_ukrsib" ||
       data.dialogueId === "b2b_metinvest" ||
       data.dialogueId === "b2b_evo" ||
+      data.dialogueId === "b2b_kyivstar" ||
       data.dialogueId === "b2b_brsm" ||
       data.dialogueId === "b2b_calc" ||
       data.dialogueId === "b2b_calc_demo" ||
@@ -464,6 +483,7 @@ export default async function handler(request, response) {
         (dialogueUrl.includes("/b2b_ukrsib") ||
           dialogueUrl.includes("/b2b_metinvest") ||
           dialogueUrl.includes("/b2b_evo") ||
+          dialogueUrl.includes("/b2b_kyivstar") ||
           dialogueUrl.includes("/b2b_brsm") ||
           dialogueUrl.includes("/b2b_calc") ||
           dialogueUrl.includes("/b2b-calc") ||

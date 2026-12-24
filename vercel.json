@@ -250,6 +250,30 @@
       "destination": "/eng-adult/b2b_evo/index.html"
     },
     {
+      "source": "/eng-adult/b2b_kyivstar",
+      "destination": "/eng-adult/b2b_kyivstar/index.html"
+    },
+    {
+      "source": "/eng-adult/b2b_kyivstar/",
+      "destination": "/eng-adult/b2b_kyivstar/index.html"
+    },
+    {
+      "source": "/eng-adult/b2b_kyivstar/:path*",
+      "destination": "/eng-adult/b2b_kyivstar/index.html"
+    },
+    {
+      "source": "/b2b_kyivstar",
+      "destination": "/eng-adult/b2b_kyivstar/index.html"
+    },
+    {
+      "source": "/b2b_kyivstar/",
+      "destination": "/eng-adult/b2b_kyivstar/index.html"
+    },
+    {
+      "source": "/b2b_kyivstar/:path*",
+      "destination": "/eng-adult/b2b_kyivstar/index.html"
+    },
+    {
       "source": "/eng-adult/b2b_ukrsib",
       "destination": "/eng-adult/b2b_ukrsib/index.html"
     },

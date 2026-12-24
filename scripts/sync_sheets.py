@@ -166,6 +166,15 @@ CATEGORIES = [
                 "analytics": "GTM: GTM-P6BDRT25 (quiz_step_reach, form_success)\nFB Pixel: 9067851526565677\nCRM: Google Sheets (EVO)"
             },
             {
+                "id": "eng-adult/b2b_kyivstar",
+                "product": "B2B Англійська: Київстар",
+                "audience": "Співробітники компанії Київстар",
+                "url": "https://lp.justschool.me/eng-adult/b2b_kyivstar/?leadType=english-for-adults",
+                "lead_type": "english-for-adults-b2b",
+                "description": "Корпоративний квіз JustSchool × Київстар для співробітників без створення угод у Creatio, збереження у вкладку 'Київстар' Google Таблиці. Також доступний короткий аліас /b2b_kyivstar.",
+                "analytics": "GTM: GTM-P6BDRT25 (quiz_step_reach, form_success)\nFB Pixel: 9067851526565677\nCRM: Google Sheets (Київстар)"
+            },
+            {
                 "id": "eng-adult/b2b_ukrsib",
                 "product": "B2B Англійська: UKRSIBBANK",
                 "audience": "Співробітники UKRSIBBANK BNP Paribas Group",
