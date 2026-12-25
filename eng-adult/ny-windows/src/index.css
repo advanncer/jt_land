@@ -179,3 +179,4 @@ body {
   .win--today { box-shadow: 0 0 14px 4px rgba(255, 201, 60, 0.7); }
   html { scroll-behavior: auto; }
 }
+.sublink--dark { color: var(--ink); font-size: 15px; }

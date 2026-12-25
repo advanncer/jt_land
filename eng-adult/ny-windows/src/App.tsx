@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowLeft, Gift as GiftIcon, Lock } from 'lucide-react';
+import { ArrowLeft, Download, Gift as GiftIcon, Lock } from 'lucide-react';
 import PhoneInput from './PhoneInput';
 import logoBlack from './ds/assets/logo-horizontal-black.svg';
 import { CAMPAIGN, GIFTS, PRIVACY_URL, SUBJECTS } from './data';
@@ -401,7 +401,7 @@ export default function App() {
               <label className="block">
                 <span className="label">Email</span>
                 <input id="lead-email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} disabled={isSubmitting} required autoComplete="email" className="field disabled:opacity-50" />
-                {!current.redirect && <span className="block mt-1.5 text-[15px] text-[var(--muted)]">Сюди надішлемо PDF.</span>}
+                {!current.redirect && !current.download && <span className="block mt-1.5 text-[15px] text-[var(--muted)]">Сюди надішлемо PDF.</span>}
               </label>
               {current.friendPhone && (
                 <label className="block">
@@ -438,10 +438,17 @@ export default function App() {
               <p>
                 Менеджер звʼяжеться з вами, щоб підібрати зручний час.{nextLine}
               </p>
+            ) : current.download ? (
+              <p>Посібник «200 фраз англійською» уже ваш — завантажте його просто зараз.{nextLine}</p>
             ) : (
               <p>
-                {current.n === 2 ? '200 фраз' : 'Воркбук'} уже летить на {email.trim() || 'вашу пошту'}.{nextLine}
+                Воркбук уже летить на {email.trim() || 'вашу пошту'}.{nextLine}
               </p>
+            )}
+            {current.download && (
+              <a id="gift-download" className="btn btn--accent gap-2" href={current.download.url} target="_blank" rel="noreferrer" onClick={() => push({ event: 'gift_download', n: current.n })}>
+                <Download size={20} aria-hidden="true" /> {current.download.label}
+              </a>
             )}
             {current.redirect && redirectTo ? (
               <a id="go-now" className="btn btn--accent" href={redirectTo}>
@@ -449,7 +456,7 @@ export default function App() {
               </a>
             ) : (
               !current.redirect && (
-                <button type="button" className="btn btn--accent" onClick={toHouse}>
+                <button type="button" className={current.download ? 'sublink sublink--dark mx-auto' : 'btn btn--accent'} onClick={toHouse}>
                   ← До будиночка
                 </button>
               )

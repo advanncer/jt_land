@@ -23,6 +23,8 @@ export interface Gift {
   /** shows the optional «Телефон друга» field (gift 7) */
   friendPhone?: boolean;
   promo?: string;
+  /** a file the person can download right on the success screen */
+  download?: { url: string; label: string };
 }
 
 export const CAMPAIGN = {
@@ -55,9 +57,11 @@ export const GIFTS: Gift[] = [
     mark: '200',
     title: '200 фраз англійською під ялинкою',
     forWho: 'Для всієї родини',
-    text: 'Добірка фраз на кожен день — вдома, у дорозі, на роботі й у школі. Надішлемо PDF на вашу пошту.',
+    text: 'Добірка фраз на кожен день — вдома, у дорозі, на роботі й у школі. Посібник можна завантажити одразу після заявки.',
     extra: { label: 'Приклад', value: 'I’m at work', note: 'Я на роботі' },
     cta: 'Забрати 200 фраз →',
+    // Google Drive file (must be shared «Anyone with the link»); uc?export=download starts the download directly
+    download: { url: 'https://drive.google.com/uc?export=download&id=1HGyDOVfxC-6stvqxRV2h9l8zPJxtepPQ', label: 'Завантажити посібник' },
     defaultWho: 'self',
     whoToggle: true,
     redirect: false,
